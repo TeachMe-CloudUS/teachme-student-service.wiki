@@ -200,6 +200,21 @@ public class Student {
 }
 
 ```
+### Frontend que permite hacer todas las operaciones de la API
+### Despliegue y accesibilidad desde la nube
+### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
+### Documentación Swagger detalles
+### Uso de MongoDB u otra base de datos no SQL.
+### Validación de datos antes de almacenarlos en la base de datos (mongoose)
+### Se debe utilizar gestión del código fuente y mecanismos de integración continua:
+o El código debe estar subido a un repositorio de Github siguiendo Github flow.
+
+o El código debe compilarse y probarse automáticamente usando GitHub Actions u otro sistema de integración continua en cada commit.
+
+### Definición Imagen Docker del proyecto
+### Debe haber pruebas de componente implementadas en Javascript para el código del backend utilizando Jest (el usado en los ejercicios) o similar. Como norma general debe haber tests para todas las funciones del API no triviales de la aplicación. Probando tanto escenarios positivos como negativos.
+### Pruebas de integración con la base de datos.
+
 ### API Gateway con autenticación y limitación de solicitudes 
 
 ### Implementamos cachés para optimizar el acceso a datos usando Redis
