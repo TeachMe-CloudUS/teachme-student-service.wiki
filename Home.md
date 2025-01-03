@@ -208,6 +208,46 @@ public class Student {
 
 ### Circuit Breaker para APIs externas
 
+Utilizamos Resilience4j para implementar el patrón de Circuit Breaker en los servicios que hacen llamadas a APIs externas
+
+Añadimos las dependencias al archivo pom.xml
+```xml
+                 <dependency>
+			<groupId>io.github.resilience4j</groupId>
+			<artifactId>resilience4j-spring-boot3</artifactId>
+			<version>2.0.2</version>
+		</dependency>
+```
+
+Agregamos la configuración del Circuit Breaker en resources/application.properties
+
+```properties
+# Circuit breaker
+resilience4j.circuitbreaker.instances.student-service.registerHealthIndicator=true
+resilience4j.circuitbreaker.instances.student-service.slidingWindowSize=50
+resilience4j.circuitbreaker.instances.student-service.permittedNumberOfCallsInHalfOpenState=5
+resilience4j.circuitbreaker.instances.student-service.slidingWindowType=TIME_BASED
+resilience4j.circuitbreaker.instances.student-service.minimumNumberOfCalls=15
+resilience4j.circuitbreaker.instances.student-service.waitDurationInOpenState=30s
+resilience4j.circuitbreaker.instances.student-service.failureRateThreshold=40
+resilience4j.circuitbreaker.instances.student-service.eventConsumerBufferSize=20
+```
+En este caso configuramos el Circuit Breaker en el profilePictureService
+
+```java
+@CircuitBreaker(name = "student-service", fallbackMethod = "uploadFallback")
+private String uploadFile(UploadProfilePictureCommand command) {
+    return storagePort.uploadFile(command.userId(), command.image());
+}
+
+ public String uploadFallback(UploadProfilePictureCommand command, Throwable throwable) {
+        throw new StudentNotFoundByUserIdException(throwable.getMessage());
+    }
+```
+
+Utilizamos la misma configuración para adaptar el Circuit Breaker en el resto de servicios que consumen APIs externas, tales como: EnrollmentService y GetCoursesService
+
+
 ### Añadimos otro Microservicio utilizando Azure Function para envío de correos
 
 ### Implementación de Kafka para comunicación asíncrona
