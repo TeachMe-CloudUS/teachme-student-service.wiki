@@ -210,9 +210,7 @@ public class Student {
 
 Utilizamos Resilience4j para implementar el patrón de Circuit Breaker en los servicios que hacen llamadas a APIs externas
 
-Para integrar Resilience4j con Spring Boot, primero añadimos las dependencias necesarias al archivo pom.xml de nuestro proyecto. Esto nos permitió aprovechar las funcionalidades que ofrece la biblioteca para manejar fallos, aplicar patrones de resiliencia como el Circuit Breaker y configurar su comportamiento desde Spring Boot. 
-
-La dependencia añadida es:
+Para integrar Resilience4j con Spring Boot, primero añadimos las dependencias necesarias al archivo pom.xml de nuestro proyecto. Esto nos permitió aprovechar las funcionalidades que ofrece la biblioteca para manejar fallos, aplicar patrones de resiliencia como el Circuit Breaker y configurar su comportamiento desde Spring Boot. La dependencia añadida es:
 
 
 ```xml
