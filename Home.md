@@ -94,6 +94,18 @@ El microservicio de Estudiantes gestiona la información de los estudiantes en l
 <img src="https://github.com/user-attachments/assets/53bfb116-87ed-4818-914b-651d8559f808" width="500">
 
 #### Capas Principales:
+1. **Capa de Dominio:**
+   - Incluye entidades principales como `Student` y objetos de valor.
+   - Centraliza la lógica del negocio y asegura consistencia.
+2. **Capa de Aplicación:**
+   - Coordina acciones como creación, actualización y eliminación de estudiantes.
+   - Gestiona la interacción entre el dominio y la infraestructura.
+3. **Capa de Infraestructura:**
+   - Maneja interacciones con la base de datos, sistemas externos y caché.
+   - Ejemplo: `StudentRepository` para MongoDB y Redis.
+4. **Capa de Interfaces:**
+   - Exposición de endpoints REST para interacción externa.
+   - Ejemplo: `StudentController`.
 ```
 us.cloud.teachme.studentservice
 ├── application
@@ -117,18 +129,6 @@ us.cloud.teachme.studentservice
 │   ├── controller
 │   └── request
 ```
-1. **Capa de Dominio:**
-   - Incluye entidades principales como `Student` y objetos de valor.
-   - Centraliza la lógica del negocio y asegura consistencia.
-2. **Capa de Aplicación:**
-   - Coordina acciones como creación, actualización y eliminación de estudiantes.
-   - Gestiona la interacción entre el dominio y la infraestructura.
-3. **Capa de Infraestructura:**
-   - Maneja interacciones con la base de datos, sistemas externos y caché.
-   - Ejemplo: `StudentRepository` para MongoDB y Redis.
-4. **Capa de Interfaces:**
-   - Exposición de endpoints REST para interacción externa.
-   - Ejemplo: `StudentController`.
 
 #### Ejemplo de Entidad
 La entidad `Student` incluye atributos como cursos inscritos, cursos completados e información personal. Las reglas de negocio aseguran integridad durante las operaciones como inscripciones.
