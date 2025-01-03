@@ -210,7 +210,11 @@ public class Student {
 
 Utilizamos Resilience4j para implementar el patrón de Circuit Breaker en los servicios que hacen llamadas a APIs externas
 
-Añadimos las dependencias al archivo pom.xml
+Para integrar Resilience4j con Spring Boot, primero añadimos las dependencias necesarias al archivo pom.xml de nuestro proyecto. Esto nos permitió aprovechar las funcionalidades que ofrece la biblioteca para manejar fallos, aplicar patrones de resiliencia como el Circuit Breaker y configurar su comportamiento desde Spring Boot. 
+
+La dependencia añadida es:
+
+
 ```xml
                  <dependency>
 			<groupId>io.github.resilience4j</groupId>
@@ -219,7 +223,10 @@ Añadimos las dependencias al archivo pom.xml
 		</dependency>
 ```
 
-Agregamos la configuración del Circuit Breaker en resources/application.properties
+
+Para configurar los parámetros específicos del Circuit Breaker, editamos el archivo application.properties. Aquí definimos las propiedades asociadas a los comportamientos del Circuit Breaker, tales como las ventanas deslizantes, la cantidad mínima de llamadas necesarias, el umbral de tasa de fallos y las transiciones de estado (abierto, cerrado, medio abierto).
+
+En el caso del student-service, configuramos el comportamiento de este servicio de la siguiente forma:
 
 ```properties
 # Circuit breaker
@@ -232,21 +239,27 @@ resilience4j.circuitbreaker.instances.student-service.waitDurationInOpenState=30
 resilience4j.circuitbreaker.instances.student-service.failureRateThreshold=40
 resilience4j.circuitbreaker.instances.student-service.eventConsumerBufferSize=20
 ```
-En este caso configuramos el Circuit Breaker en el profilePictureService
+
+Para aplicar el Circuit Breaker al servicio que maneja la subida de imágenes del perfil de los estudiantes, uploadFile es el método que interactúa con una API externa responsable del almacenamiento. Este método está anotado con @CircuitBreaker, lo que permite la integración de Resilience4j directamente en los métodos de negocio:
 
 ```java
 @CircuitBreaker(name = "student-service", fallbackMethod = "uploadFallback")
 private String uploadFile(UploadProfilePictureCommand command) {
     return storagePort.uploadFile(command.userId(), command.image());
 }
+```
+La anotación @CircuitBreaker recibe el nombre del servicio (student-service), lo que vincula este método al Circuit Breaker configurado. Además, también se define un método de fallback, uploadFallback, que se ejecutará si el Circuit Breaker detecta fallos repetidos.
 
+Método de Fallback:
+
+Cuando el Circuit Breaker se activa (abierto debido a fallos en las APIs externas), el método de fallback es invocado para manejar la excepción. En este caso, se lanza una excepción personalizada que informa que no se pudo procesar la carga de la imagen:
+```java
  public String uploadFallback(UploadProfilePictureCommand command, Throwable throwable) {
         throw new StudentNotFoundByUserIdException(throwable.getMessage());
     }
 ```
 
-Utilizamos la misma configuración para adaptar el Circuit Breaker en el resto de servicios que consumen APIs externas, tales como: EnrollmentService y GetCoursesService
-
+Una vez configurado en el **profilePictureService**, implementamos el mismo patrón de Circuit Breaker en otros servicios de la plataforma, como **EnrollmentService** y **GetCoursesService**, que también consumen APIs externas.
 
 ### Añadimos otro Microservicio utilizando Azure Function para envío de correos
 
