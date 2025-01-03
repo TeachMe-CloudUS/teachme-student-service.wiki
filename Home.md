@@ -212,7 +212,10 @@ o El código debe estar subido a un repositorio de Github siguiendo Github flow.
 o El código debe compilarse y probarse automáticamente usando GitHub Actions u otro sistema de integración continua en cada commit.
 
 ### Definición Imagen Docker del proyecto
-### Debe haber pruebas de componente implementadas en Javascript para el código del backend utilizando Jest (el usado en los ejercicios) o similar. Como norma general debe haber tests para todas las funciones del API no triviales de la aplicación. Probando tanto escenarios positivos como negativos.
+### Test
+
+Debe haber pruebas de componente implementadas en Javascript para el código del backend utilizando Jest (el usado en los ejercicios) o similar. Como norma general debe haber tests para todas las funciones del API no triviales de la aplicación. Probando tanto escenarios positivos como negativos.
+
 ### Pruebas de integración con la base de datos.
 
 ### API Gateway con autenticación y limitación de solicitudes 
