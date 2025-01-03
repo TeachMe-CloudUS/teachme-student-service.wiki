@@ -143,7 +143,7 @@ us.cloud.teachme.studentservice
 ```
 
 #### Ejemplo de Entidad
-La entidad `Student` incluye atributos como cursos inscritos, cursos completados e información personal. Las reglas de negocio aseguran integridad durante las operaciones como inscripciones.
+La entidad `Student` incluye atributos como estudiantes, información personal, información de contacto, cursos inscritos, entre otros. Las reglas de negocio aseguran integridad durante las operaciones como inscripciones.
 
 ```java
 @Data
