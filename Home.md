@@ -263,8 +263,92 @@ Una vez configurado en el **profilePictureService**, implementamos el mismo patr
 
 ### Implementación de Kafka para comunicación asíncrona
 
+Para facilitar la comunicación asíncrona en nuestra aplicación, hemos implementado Apache Kafka como sistema de mensajería. Esto permite que los diferentes microservicios puedan intercambiar eventos de forma independiente sin tener que esperar respuestas inmediatas. La implementación se realiza en varias fases, y a continuación describimos como lo hemos hecho.
 
+#### 1. Incorporación de Dependencias de Kafka en el Proyecto
 
+Lo primero que hicimos fue agregar las dependencias necesarias para utilizar Kafka dentro de nuestra aplicación. Esto se hace en el archivo pom.xml de nuestro proyecto.
+
+```xml
+		<dependency>
+			<groupId>us.cloud.teachme</groupId>
+			<artifactId>kafka-config</artifactId>
+			<version>0.0.2-SNAPSHOT</version>
+		</dependency>
+```
+
+Esta dependencia incluye la configuración básica de Kafka, asegurando que la comunicación asíncrona pueda configurarse de forma sencilla.
+
+#### 2. Configuración de Kafka en application.properties
+
+A continuación, realicamos la configuración básica de Kafka en el archivo application.properties para conectar nuestro servicio con el broker de Kafka:
+
+```properties
+# Kafka
+kafka-config.bootstrap-server=http://kafka:9092
+kafka-config.group-id=teachme-student-service
+```
+
+#### 3. Creación de los Topics en KafkaConfig.java
+
+Para organizar cómo los servicios enviarán y recibirán los eventos, necesitamos configurar los topics de Kafka. Los topics sirven como canales a través de los cuales se distribuyen los mensajes (eventos).
+
+Creamos la clase de configuración KafkaConfig.java donde definimos los topics necesarios para nuestra aplicación:
+
+```java
+package us.cloud.teachme.studentservice.infrastructure.config;
+
+import lombok.AllArgsConstructor;
+import org.apache.kafka.clients.admin.NewTopic;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+import org.springframework.kafka.annotation.EnableKafka;
+import us.cloud.teachme.studentservice.domain.event.EventName;
+
+@EnableKafka
+@Configuration
+@AllArgsConstructor
+@Import(us.cloud.teachme.kafkaconfig.config.KafkaConfig.class)
+public class KafkaConfig {
+
+    @Bean
+    public NewTopic updateStudentTopic() {
+        return new NewTopic(EventName.STUDENT_UPDATED.getName(), 1, (short) 1);
+    }
+
+    @Bean
+    public NewTopic completeCourseTopic() {
+        return new NewTopic(EventName.COURSE_COMPLETED.getName(), 1, (short) 1);
+    }
+}
+```
+
+#### 4. Publicación de Eventos a Kafka (Usando KafkaEventPublisher)
+
+En nuestra aplicación, los eventos deben ser publicados en Kafka para que otros microservicios puedan escuchar y reaccionar a ellos. Implementamos el servicio KafkaEventPublisher para publicar eventos en Kafka usando el KafkaTemplate proporcionado por Spring Kafka.
+
+```java
+package us.cloud.teachme.studentservice.infrastructure.messaging;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
+import us.cloud.teachme.studentservice.application.port.EventPublisher;
+import us.cloud.teachme.studentservice.domain.event.DomainEvent;
+
+@Service
+@RequiredArgsConstructor
+public class KafkaEventPublisher implements EventPublisher {
+
+    private final KafkaTemplate<String, Object> kafkaTemplate;
+
+    @Override
+    public void publish(DomainEvent event) {
+        kafkaTemplate.send(event.getEventName(), event);
+    }
+}
+```
 
 
 
