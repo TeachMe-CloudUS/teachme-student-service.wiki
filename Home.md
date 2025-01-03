@@ -1,22 +1,4 @@
-```
-packages/button
-├── lib
-│   ├── button.d.ts
-│   ├── button.js
-│   ├── button.js.map
-│   ├── button.stories.d.ts
-│   ├── button.stories.js
-│   ├── button.stories.js.map
-│   ├── index.d.ts
-│   ├── index.js
-│   └── index.js.map
-├── package.json
-├── src
-│   ├── button.stories.tsx
-│   ├── button.tsx
-│   └── index.ts
-└── tsconfig.json
-```
+
 # Documentación del Microservicio student-service de TeachMe
 
 ## Tabla de Contenidos
@@ -112,6 +94,29 @@ El microservicio de Estudiantes gestiona la información de los estudiantes en l
 <img src="https://github.com/user-attachments/assets/53bfb116-87ed-4818-914b-651d8559f808" width="500">
 
 #### Capas Principales:
+```
+us.cloud.teachme.studentservice
+├── application
+│   ├── adapter
+│   ├── command
+│   ├── dto
+│   ├── port
+│   ├── service
+├── domain
+│   ├── annotation
+│   ├── event
+│   ├── exception
+│   └── model
+├── infrastructure
+│   ├── config
+│   ├── http
+│   ├── messaging
+│   ├── persistance
+│   └── storage
+└── web
+│   ├── controller
+│   └── request
+```
 1. **Capa de Dominio:**
    - Incluye entidades principales como `Student` y objetos de valor.
    - Centraliza la lógica del negocio y asegura consistencia.
