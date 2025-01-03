@@ -1,1 +1,192 @@
-Welcome to the teachme-student-service wiki!
+# Documentación del Microservicio student-service de TeachMe
+
+## Tabla de Contenidos
+1. [Introducción](#introducción)
+2. [Descripción General de la Aplicación](#descripción-general-de-la-aplicación)
+3. [Descomposición en Microservicios](#descomposición-en-microservicios)
+4. [Descripción del API REST del Servicio de Estudiantes](#descripción-del-api-rest-del-servicio-de-estudiantes)
+5. [Justificación de la Implementación](#justificación-de-la-implementación)
+6. [Sugerencias de Mejora](#sugerencias-de-mejora)
+
+---
+
+## Introducción
+*Añadir: Breve introducción sobre TeachMe, incluyendo el propósito de la aplicación, los usuarios objetivo y cómo la arquitectura de microservicios respalda la escalabilidad y modularidad.*
+
+---
+
+## Descripción General de la Aplicación
+
+### Nivel de Acabado
+Nuestra aplicación incluye tanto características básicas como avanzadas en la implementación de microservicios:
+
+- **Características Básicas:** 
+  - Definición de API con validaciones.
+  - Despliegue utilizando imágenes Docker.
+  - Pruebas unitarias e integración.
+- **Características Avanzadas:** 
+  - Frontend dinámico desarrollado con React, utilizando Redux para el manejo del estado global y Chakra-UI para un diseño de interfaz consistente.
+  - Caché implementado con Redis para optimizar el acceso a datos.
+  - Integración con Azure Blob Storage para la carga y descarga de imágenes de perfil de los usuarios.
+  - Uso de Resilience4j para aplicar el patrón de Circuit Breaker en llamadas a APIs externas.
+  - Creación de un microservicio basado en Azure Function para envío de correos electrónicos.
+  - Configuración de un API Gateway con autenticación y limitación de solicitudes (throttling).
+  - Comunicación asíncrona entre microservicios utilizando Kafka.
+
+### Descripción de la Aplicación
+**TeachMe** es una aplicación basada en microservicios diseñada para gestionar cursos y estudiantes. Sus principales funcionalidades incluyen:
+- Registro y administración de usuarios.
+- Gestión de cursos y asignación de estudiantes.
+- Seguimiento del progreso de los estudiantes.
+- Valoración del servicio, participación en foros y notificaciones.
+
+---
+
+## Descomposición en Microservicios
+
+### Microservicios Identificados
+1. **Microservicio de Cursos:** Gestión de los cursos ofrecidos por la aplicación.
+2. **Microservicio de Estudiantes:** Gestión de los perfiles de los estudiantes registrados. *(Implementado por nuestro equipo).*
+3. **Microservicio de Certificación:** Certificación de finalización de cursos.
+4. **Microservicio de Foro:** Espacio donde los estudiantes pueden interactuar y compartir ideas.
+5. **Microservicio de Valoración:** Permite a los estudiantes valorar los cursos realizados.
+
+---
+
+## Descripción del API REST del Servicio de Estudiantes
+
+### Responsabilidades Principales
+El microservicio de Estudiantes gestiona la información de los estudiantes en la plataforma **TeachMe**. Ofrece operaciones CRUD (Crear, Consultar, Actualizar, Eliminar) junto con funcionalidades adicionales como:
+- Caché para optimizar la recuperación de datos.
+- Publicación de eventos para reflejar cambios en toda la plataforma.
+
+### Funciones Principales
+1. **Crear Estudiante**
+   - **Endpoint:** `POST /students`
+   - **Descripción:** Crea un nuevo estudiante con detalles como nombre, apellido y correo.
+   - **Lógica:** Valida la entrada, procesa la creación y retorna un código HTTP 201 (Creado).
+
+2. **Consultar Estudiante**
+   - **Endpoint:** `GET /students/{id}`
+   - **Descripción:** Recupera la información de un estudiante usando su ID único.
+
+3. **Actualizar Estudiante**
+   - **Endpoint:** `PUT /students/{id}`
+   - **Descripción:** Actualiza los datos de un estudiante, manteniendo los valores no modificados.
+
+4. **Eliminar Estudiante**
+   - **Endpoint:** `DELETE /students/{id}`
+   - **Descripción:** Elimina el registro de un estudiante en el sistema.
+
+5. **Inscripción en Cursos**
+   - **Lógica:** Permite a los estudiantes inscribirse en cursos y marcarlos como completados.
+
+6. **Publicación de Eventos**
+   - **Ejemplo:** `StudentUpdateEvent` para notificar cambios en los perfiles de los estudiantes.
+
+---
+
+## Justificación de la Implementación
+
+### Arquitectura Basada en DDD (Domain-Driven Design)
+
+<img src="https://github.com/user-attachments/assets/53bfb116-87ed-4818-914b-651d8559f808" width="500">
+
+#### Capas Principales:
+1. **Capa de Dominio:**
+   - Incluye entidades principales como `Student` y objetos de valor.
+   - Centraliza la lógica del negocio y asegura consistencia.
+2. **Capa de Aplicación:**
+   - Coordina acciones como creación, actualización y eliminación de estudiantes.
+   - Gestiona la interacción entre el dominio y la infraestructura.
+3. **Capa de Infraestructura:**
+   - Maneja interacciones con la base de datos, sistemas externos y caché.
+   - Ejemplo: `StudentRepository` para MongoDB y Redis.
+4. **Capa de Interfaces:**
+   - Exposición de endpoints REST para interacción externa.
+   - Ejemplo: `StudentController`.
+
+#### Ejemplo de Entidad
+La entidad `Student` incluye atributos como cursos inscritos, cursos completados e información personal. Las reglas de negocio aseguran integridad durante las operaciones como inscripciones.
+
+```java
+@Data
+@Document("Student")
+public class Student {
+
+    private List<String> enrolledCourses = new ArrayList<>();
+    private List<String> completedCourses = new ArrayList<>();
+    private List<String> forumPosts = new ArrayList<>();
+
+    @Id
+    private String id;
+
+    @Indexed(unique = true)
+    private UserId userId;
+
+    private ContactInformation contactInformation;
+    private ProfileInformation profileInformation;
+
+    private Student(UserId userId, ContactInformation contactInformation, ProfileInformation profileInformation) {
+        this.userId = userId;
+        this.contactInformation = contactInformation;
+        this.profileInformation = profileInformation;
+    }
+
+    public static Student createStudent(String userId, ContactInformation contactInformation, ProfileInformation profileInformation) {
+        UserId validatedUserId = new UserId(userId);
+        return new Student(validatedUserId, contactInformation, profileInformation);
+    }
+
+    public void enrollInCourse(String courseId) {
+        if (enrolledCourses.contains(courseId)) {
+            throw new AlreadyEnrolledInCourseException(courseId);
+        }
+
+        if (enrolledCourses.size() >= this.profileInformation.getPlan().getMaxCourses()) {
+            throw new EnrollmentLimitReachedException(this.profileInformation.getPlan());
+        }
+
+        enrolledCourses.add(courseId);
+    }
+
+    public void completeCourse(String courseId) {
+        if (!enrolledCourses.contains(courseId)) {
+            throw new NotEnrolledInCourseException(courseId);
+        }
+
+        if (completedCourses.contains(courseId)) {
+            throw new CourseAlreadyCompletedException(courseId);
+        }
+
+        completedCourses.add(courseId);
+    }
+}
+
+```
+---
+
+## Sugerencias de Mejora
+
+1. **Introducción:**
+   - Añadir una visión general de la aplicación, resaltando características únicas y beneficios para los usuarios.
+
+2. **Detalles Faltantes:**
+   - Incluir ejemplos de payloads de solicitudes/respuestas para cada endpoint.
+   - Incorporar diagramas que muestren las interacciones entre microservicios.
+
+3. **Pruebas y Monitoreo:**
+   - Especificar las estrategias de pruebas utilizadas (unitarias, de integración, etc.).
+   - Detallar las herramientas de monitoreo usadas en producción (Prometheus, Grafana, etc.).
+
+4. **Características de Escalabilidad:**
+   - Expandir la explicación sobre Kafka y Circuit Breaker para enfatizar confiabilidad y escalabilidad.
+
+---
+
+## Conclusión
+*Añadir: Resumen de las características de la aplicación y su importancia en la gestión eficiente de estudiantes y cursos.*
+
+---
+
+*Nota: Asegúrate de vincular este documento con el repositorio de código correspondiente y proporcionar documentación técnica adicional en la wiki para facilitar la colaboración.*
