@@ -106,6 +106,7 @@ El microservicio de Estudiantes gestiona la información de los estudiantes en l
 4. **Capa de Interfaces:**
    - Exposición de endpoints REST para interacción externa.
    - Ejemplo: `StudentController`.
+A continuación mostramos una estructura de los paquetes en la arquitectura DDD:
 ```
 us.cloud.teachme.studentservice
 ├── application
