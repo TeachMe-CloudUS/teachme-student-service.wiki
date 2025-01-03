@@ -57,6 +57,13 @@ Nuestra aplicación incluye tanto características básicas como avanzadas en la
 
 ---
 
+## Customer agreement de la aplicación:
+
+
+https://drive.google.com/drive/folders/14ZXFo268tirRvGKeK0Ao7wWuC51Xqcdy?usp=sharing
+
+---
+
 ## Descripción del API REST del Servicio de Estudiantes
 
 ### Responsabilidades Principales
