@@ -200,7 +200,25 @@ public class Student {
 }
 
 ```
+### API Gateway con autenticación y limitación de solicitudes 
+
+### Implementamos cachés para optimizar el acceso a datos usando Redis
+
+### Configuramos Azure Blob Storage para la integración de imágenes de perfil
+
+### Circuit Breaker para APIs externas
+
+### Añadimos otro Microservicio utilizando Azure Function para envío de correos
+
+### Implementación de Kafka para comunicación asíncrona
+
+
+
+
+
+
 ---
+
 
 ## Sugerencias de Mejora
 
