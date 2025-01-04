@@ -220,10 +220,157 @@ Debe haber pruebas de componente implementadas en Javascript para el código del
 
 ### API Gateway con autenticación y limitación de solicitudes 
 
-### Implementamos cachés para optimizar el acceso a datos usando Redis
+### Cachés para optimizar el acceso a datos usando Redis
 
-### Configuramos Azure Blob Storage para la integración de imágenes de perfil
+Implementamos caché usando Redis para optimizar el acceso a datos frecuentemente consultados. Configuramos las dependencias y las propiedades necesarias, y habilitamos el manejo de caché en servicios clave mediante las anotaciones @Cacheable y @CacheEvict. Esto nos permitio reducir la carga sobre la base de datos y mejorar el rendimiento general de la aplicación.
 
+
+Comenzamos agregando las dependencias de Spring Data Redis en el archivo pom.xml  para que la aplicación se conecte a Redis y utilice sus funcionalidades
+```xml
+                <dependency>
+			<groupId>org.springframework.data</groupId>
+			<artifactId>spring-data-redis</artifactId>
+		</dependency>
+```
+
+Luego agregamos la configuración en el archivo application.properties
+
+```properties
+spring.data.redis.host=localhost
+teachme.cache.enabled=true
+
+```
+Creamos el archivo de configuración RedisCacheConfig como gestor de caché basado en Redis para la aplicación.
+```java
+@Configuration
+public class RedisCacheConfig {
+
+    @Bean
+    public CacheManager cacheManager(@Value("${teachme.cache.enabled}") String cacheEnabled, RedisConnectionFactory redisConnectionFactory) {
+        if (cacheEnabled.equals("false")) {
+            return new NoOpCacheManager();
+        }
+
+        RedisCacheConfiguration cacheConfig = RedisCacheConfiguration.defaultCacheConfig()
+                .entryTtl(Duration.ofMinutes(10))
+                .serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(new GenericJackson2JsonRedisSerializer()));
+
+        return RedisCacheManager.builder(RedisCacheWriter.nonLockingRedisCacheWriter(redisConnectionFactory))
+                .cacheDefaults(cacheConfig)
+                .build();
+    }
+}
+```
+
+En este método implementamos la anotación @Cacheable para optimizar el rendimiento y reducir la carga en la base de datos al obtener la lista de estudiantes. La clave del caché se define como "studentsList", permitiendo que los datos consultados se almacenen en Redis para futuras solicitudes.
+
+```java
+@Override
+@Cacheable("studentsList")
+public List<StudentDto> getStudents() {
+    List<Student> students = studentRepository.findAllStudents();
+    return students.stream()
+            .map(StudentDto::new)
+            .collect(Collectors.toList());
+}
+```
+
+### Azure Blob Storage para la integración de imágenes de perfil
+
+Comenzamos agregando las dependencias especificas de Azure Storage en el archivo pom.xml
+```xml
+		<dependency>
+			<groupId>com.azure</groupId>
+			<artifactId>azure-storage-blob</artifactId>
+			<version>${azure.blobstore.version}</version>
+		</dependency>
+```
+Luego definimos las propiedades necesarias en el archivo de configuración para conectar la aplicación con el Azure Blob Storage
+```properties
+# Blob Storage
+us.cloud.teachme.azure.blob-storage.connection-string=${BLOB_STORAGE_CONNECTION_STRING}
+us.cloud.teachme.azure.blob-storage.container-name=${BLOB_STORAGE_CONTAINER_NAME}
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=5MB
+```
+Configuramos el acceso a Azure Storage con el archivo AzureBlobStorageConfig:
+```java
+public class AzureBlobStorageConfig {
+
+    private final AzureConfigurationProperties azureConfigurationProperties;
+
+    @Bean
+    public BlobContainerClient blobContainerClient() {
+        var connectionString = azureConfigurationProperties.getConnectionString();
+        var containerName = azureConfigurationProperties.getContainerName();
+
+        var blobServiceClient = new BlobServiceClientBuilder()
+                .serviceVersion(BlobServiceVersion.V2025_01_05)
+                .connectionString(connectionString).buildClient();
+
+        var blobContainerClient = blobServiceClient.createBlobContainerIfNotExists(containerName);
+        blobContainerClient.setAccessPolicy(PublicAccessType.BLOB, null);
+        return blobContainerClient;
+    }
+
+}
+```
+Agregamos la configuración en el servicio ProfilePictureService dedicado para manejar la subida de archivos
+```Java
+
+@Service
+@RequiredArgsConstructor
+public class ProfilePictureService implements ProfilePictureAdapter {
+
+    private final StoragePort storagePort;
+    private final StudentRepository studentRepository;
+
+    @Override
+    public String upload(UploadProfilePictureCommand command) {
+        Student student = studentRepository.findStudentByUserId(command.userId())
+                .orElseThrow(() -> new StudentNotFoundByUserIdException(command.userId()));
+
+        String fileUrl = uploadFile(command);
+
+        student.getProfileInformation().setProfilePicture(fileUrl);
+
+        studentRepository.saveStudent(student);
+
+        return fileUrl;
+    }
+
+    @CircuitBreaker(name = "student-service", fallbackMethod = "uploadFallback")
+    private String uploadFile(UploadProfilePictureCommand command) {
+        return storagePort.uploadFile(command.userId(), command.image());
+    }
+
+    public String uploadFallback(UploadProfilePictureCommand command, Throwable throwable) {
+        throw new StudentNotFoundByUserIdException(throwable.getMessage());
+    }
+
+    @Override
+    public void delete(DeleteProfilePictureCommand command) {
+        Student student = studentRepository.findStudentByUserId(command.userId())
+                .orElseThrow(() -> new StudentNotFoundByUserIdException(command.userId()));
+
+        deleteFile(command);
+
+        student.getProfileInformation().setProfilePicture(null);
+
+        studentRepository.saveStudent(student);
+    }
+
+    @CircuitBreaker(name = "student-service", fallbackMethod = "deleteFallback")
+    private void deleteFile(DeleteProfilePictureCommand command) {
+        storagePort.deleteFile(command.userId());
+    }
+
+    public String deleteFallback(DeleteProfilePictureCommand command, Throwable throwable) {
+        throw new StudentNotFoundByUserIdException(throwable.getMessage());
+    }
+}
+
+```
 ### Circuit Breaker para APIs externas
 
 Utilizamos Resilience4j para implementar el patrón de Circuit Breaker en los servicios que hacen llamadas a APIs externas
@@ -279,7 +426,7 @@ Una vez configurado en el **profilePictureService**, implementamos el mismo patr
 
 ### Añadimos otro Microservicio utilizando Azure Function para envío de correos
 
-### Implementación de Kafka para comunicación asíncrona
+### Kafka para comunicación asíncrona
 
 Para facilitar la comunicación asíncrona en nuestra aplicación, hemos implementado Apache Kafka como sistema de mensajería. Esto permite que los diferentes microservicios puedan intercambiar eventos de forma independiente sin tener que esperar respuestas inmediatas. La implementación se realiza en varias fases, y a continuación describimos como lo hemos hecho.
 
