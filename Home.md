@@ -205,6 +205,21 @@ public class Student {
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
 ### Documentación Swagger detalles
 ### Uso de MongoDB u otra base de datos no SQL.
+
+Comenzamos añadiendo las dependencias necesarias en el archivo pom.xml:
+```xml
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-mongodb</artifactId>
+		</dependency>
+```
+
+Configuramos la conexión a MongoDB en el archivo application.properties.
+```properties
+# MongoDB
+spring.data.mongodb.uri=mongodb://user:pass@localhost:27017
+spring.data.mongodb.database=students
+```
 ### Validación de datos antes de almacenarlos en la base de datos (mongoose)
 ### Se debe utilizar gestión del código fuente y mecanismos de integración continua:
 o El código debe estar subido a un repositorio de Github siguiendo Github flow.
@@ -212,6 +227,117 @@ o El código debe estar subido a un repositorio de Github siguiendo Github flow.
 o El código debe compilarse y probarse automáticamente usando GitHub Actions u otro sistema de integración continua en cada commit.
 
 ### Definición Imagen Docker del proyecto
+
+La imagen Docker del proyecto la definimos utilizando el archivo llamado Dockerfile. Este archivo especifica las instrucciones para crear una imagen de contenedor que puede ejecutar nuestra aplicación.
+
+Configuramos el archivo Dockerfile:
+
+```java
+FROM eclipse-temurin:17 AS build
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV MAVEN_HOME=/usr/share/maven
+ENV MAVEN_CONFIG="/root/.m2"
+
+WORKDIR /app
+
+COPY .mvn/ .mvn/
+COPY mvnw .
+
+COPY pom.xml /app/pom.xml
+RUN --mount=type=secret,id=maven_settings,target=/root/.m2/settings.xml \
+    ./mvnw dependency:go-offline
+
+COPY . /app
+RUN --mount=type=secret,id=maven_settings,target=/root/.m2/settings.xml \
+    ./mvnw clean package -DskipTests
+
+FROM eclipse-temurin:23-jre-alpine
+
+RUN apk add --no-cache python3 py3-pip supervisor
+
+COPY --from=build /app/target/student-service-0.0.1-SNAPSHOT.jar /app/student-service.jar
+
+COPY config/supervisord.conf /etc/supervisord.conf
+
+EXPOSE 8080
+
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
+```
+
+En el terminal navegamos a la raíz del proyecto y ejecutamos el comando:
+```
+docker build -t student-service .
+```
+Para correr la aplicación dentro del contenedor:
+```
+docker run -p 8080:8080 student-service
+```
+Configuramos DockerCompose para simplificar el despliegue
+```yml
+services:
+  student-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      secrets:
+        - source: maven_settings
+    container_name: student-service
+    volumes:
+      - .:/app
+      - ./target:/app/target
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DEVTOOLS_RESTART_ENABLED=true
+    ports:
+      - "8080"
+      - "35729"
+    depends_on:
+      - mongo-db
+      - redis-cache
+    networks:
+      - teachme-network
+      - proxy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.teachme-student-service.rule=Host(`teachme-student-service.localhost`)"
+      - "traefik.http.services.teachme-student-service.loadbalancer.server.port=8080"
+
+  mongo-db:
+    image: mongodb/mongodb-community-server:6.0.12-ubi8
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=user
+      - MONGO_INITDB_ROOT_PASSWORD=pass
+    ports:
+      - "27017"
+    networks:
+      - teachme-network
+      - proxy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.teachme-student-service-db.rule=Host(`teachme-student-service.db.localhost`)"
+      - "traefik.http.services.teachme-student-service-db.loadbalancer.server.port=8080"
+
+  redis-cache:
+    image: redis/redis-stack-server:latest
+    ports:
+      - "6379"
+    networks:
+      - teachme-network
+
+secrets:
+  maven_settings:
+    file: ~/.m2/settings.xml
+
+networks:
+  teachme-network:
+    external: true
+  proxy-network:
+    external: true
+```
+
 ### Test
 
 Debe haber pruebas de componente implementadas en Javascript para el código del backend utilizando Jest (el usado en los ejercicios) o similar. Como norma general debe haber tests para todas las funciones del API no triviales de la aplicación. Probando tanto escenarios positivos como negativos.
