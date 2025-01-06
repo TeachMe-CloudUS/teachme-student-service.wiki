@@ -164,6 +164,9 @@ En el caso de nuestro microservicio, en la sección de Profile, la vista corresp
 
 ### Despliegue y accesibilidad desde la nube
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
+
+La dirección del recurso implementado en la API es /api/v1/students, lo que indica tanto la naturaleza del recurso (students) como el enfoque en mantener la API organizada y escalable mediante versionado. El componente /v1 especifica la primera versión estable de la API.
+
 ### Documentación Swagger detalles
 
 Se ha integrado Swagger para cumplir con los requisitos avanzados del proyecto. La interfaz de Swagger puede visualizarse accediendo a la siguiente URL: http://localhost:8888/docs/student-service.
