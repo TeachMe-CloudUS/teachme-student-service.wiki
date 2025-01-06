@@ -166,7 +166,9 @@ En el caso de nuestro microservicio, en la sección de Profile, la vista corresp
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
 ### Documentación Swagger detalles
 
-Swagger UI Documentation: https://teachme-student-service.info/swagger-ui/index.html
+Se ha integrado Swagger para cumplir con los requisitos avanzados del proyecto. La interfaz de Swagger puede visualizarse accediendo a la siguiente URL: http://localhost:8888/docs/student-service.
+
+En el frontend, la llamada se encuentra implementada en el archivo src/pages/Swagger.tsx, y la funcionalidad también es accesible a través de un botón agregado en la interfaz de usuario, donde los usuarios pueden verla de forma interactiva.
 
 
 ### Uso de MongoDB u otra base de datos no SQL.
@@ -297,11 +299,9 @@ Hemos integrado Jakarta Validation para asegurar que los datos recibidos en el c
 
 ### Se debe utilizar gestión del código fuente y mecanismos de integración continua:
 
-https://github.com/TeachMe-CloudUS/teachme-student-service.git
+Para la gestión del código, hemos utilizado un repositorio de GitHub disponible en: https://github.com/TeachMe-CloudUS/teachme-student-service.git. Durante el desarrollo del proyecto, seguimos una estructura de ramas basada en la metodología GitFlow.
 
-o El código debe estar subido a un repositorio de Github siguiendo Github flow.
-
-o El código debe compilarse y probarse automáticamente usando GitHub Actions u otro sistema de integración continua en cada commit.
+Además, implementamos GitHub Actions para la integración continua. Esta configuración se encuentra en la carpeta .github/workflows, donde se dispone del archivo ci.yml para orquestar el flujo de integración.
 
 ### Definición Imagen Docker del proyecto
 
