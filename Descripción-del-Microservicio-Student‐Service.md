@@ -424,7 +424,9 @@ Debe haber pruebas de componente implementadas en Javascript para el código del
 
 ### Pruebas de integración con la base de datos.
 
-### API Gateway con autenticación y limitación de solicitudes 
+### API Gateway con autenticación y limitación de solicitudes
+Para el microservicio de Student, implementamos un mecanismo de autenticación y autorización que permite que todos los estudiantes tengan acceso a su propio perfil.
+La autenticación se maneja a través de un token JWT que se pasa en cada solicitud. El token es extraído del encabezado de la solicitud, y un método específico se encarga de validar este token para obtener el userId del estudiante autenticado.
 
 ### Cachés para optimizar el acceso a datos usando Redis
 
