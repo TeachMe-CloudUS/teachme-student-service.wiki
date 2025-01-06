@@ -134,6 +134,12 @@ public class Student {
 }
 
 ```
+
+### API Gateway con autenticación y limitación de solicitudes
+Para el microservicio de Student, implementamos un mecanismo de autenticación y autorización que permite que todos los estudiantes tengan acceso a su propio perfil.
+La autenticación se maneja a través de un token JWT que se pasa en cada solicitud. El token es extraído del encabezado de la solicitud, y un método específico se encarga de validar este token para obtener el userId del estudiante autenticado.
+
+
 ### Frontend que permite hacer todas las operaciones de la API
 
 En el archivo routes.ts hemos configurado las rutas esenciales para el funcionamiento del frontend de nuestra aplicación, en nuestro caso relacionadas con la gestión y visualización del perfil de los usuarios. Utilizando el enumerado AppRoute, definimos rutas que permiten a los usuarios acceder y gestionar su perfil, completar información adicional, y visualizar sus certificados. Estas rutas facilitan la navegación fluida en el sistema, permitiendo que los usuarios se desplacen entre secciones como su perfil personal, su lista de certificados, o la edición de sus datos.
@@ -461,9 +467,6 @@ Estas pruebas cubren tanto los escenarios exitosos como los fallidos, validando 
 
 ### Pruebas de integración con la base de datos.
 
-### API Gateway con autenticación y limitación de solicitudes
-Para el microservicio de Student, implementamos un mecanismo de autenticación y autorización que permite que todos los estudiantes tengan acceso a su propio perfil.
-La autenticación se maneja a través de un token JWT que se pasa en cada solicitud. El token es extraído del encabezado de la solicitud, y un método específico se encarga de validar este token para obtener el userId del estudiante autenticado.
 
 ### Cachés para optimizar el acceso a datos usando Redis
 
