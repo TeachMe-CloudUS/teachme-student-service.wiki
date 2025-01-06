@@ -292,9 +292,9 @@ o El código debe compilarse y probarse automáticamente usando GitHub Actions u
 
 ### Definición Imagen Docker del proyecto
 
-La imagen Docker del proyecto la definimos utilizando el archivo llamado Dockerfile. Este archivo especifica las instrucciones para crear una imagen de contenedor que puede ejecutar nuestra aplicación.
+Creamos una imagen Docker personalizada para nuestra aplicación utilizando un archivo Dockerfile. Este archivo contiene las instrucciones necesarias para construir una imagen capaz de ejecutar nuestra aplicación Spring Boot.
 
-Configuramos el archivo Dockerfile:
+#### Configuración del Dockerfile
 
 ```java
 FROM eclipse-temurin:17 AS build
@@ -330,16 +330,18 @@ EXPOSE 8080
 
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 ```
-
-En el terminal navegamos a la raíz del proyecto y ejecutamos el comando:
+####Construcción y Ejecución de la Imagen Docker
+1.Construir la imagen:
 ```
 docker build -t student-service .
 ```
-Para correr la aplicación dentro del contenedor:
+2.Ejecutar el contenedor:
 ```
 docker run -p 8080:8080 student-service
 ```
-Configuramos DockerCompose para simplificar el despliegue
+#### Simplificación del Despliegue con Docker Compose
+
+Usamos Docker Compose para gestionar los servicios asociados (como la base de datos y el caché) y simplificar el despliegue.
 ```yml
 services:
   student-service:
