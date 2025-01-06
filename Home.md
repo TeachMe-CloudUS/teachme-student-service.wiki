@@ -204,6 +204,10 @@ public class Student {
 ### Despliegue y accesibilidad desde la nube
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
 ### Documentación Swagger detalles
+
+Swagger UI Documentation: https://teachme-student-service.info/swagger-ui/index.html
+
+
 ### Uso de MongoDB u otra base de datos no SQL.
 
 Comenzamos añadiendo las dependencias necesarias en el archivo pom.xml:
@@ -279,6 +283,9 @@ public class StudentService {
 
 ### Validación de datos antes de almacenarlos en la base de datos (mongoose)
 ### Se debe utilizar gestión del código fuente y mecanismos de integración continua:
+
+https://github.com/TeachMe-CloudUS/teachme-student-service.git
+
 o El código debe estar subido a un repositorio de Github siguiendo Github flow.
 
 o El código debe compilarse y probarse automáticamente usando GitHub Actions u otro sistema de integración continua en cada commit.
