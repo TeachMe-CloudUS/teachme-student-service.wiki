@@ -179,6 +179,8 @@ Se ha integrado Swagger para cumplir con los requisitos avanzados del proyecto. 
 
 En el frontend, la llamada se encuentra implementada en el archivo src/pages/Swagger.tsx, y la funcionalidad también es accesible a través de un botón agregado en la interfaz de usuario, donde los usuarios pueden verla de forma interactiva.
 
+<img width="675" alt="Captura de pantalla 2025-01-06 a las 23 00 21" src="https://github.com/user-attachments/assets/7530c6c3-fd74-49d2-bbb1-c7a2b9a730b4" />
+
 
 ### Uso de MongoDB u otra base de datos no SQL.
 
