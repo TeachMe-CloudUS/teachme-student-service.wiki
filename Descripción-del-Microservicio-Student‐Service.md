@@ -1,4 +1,4 @@
-## Descripción del API REST del Servicio de Estudiantes
+## API REST del Servicio de Estudiantes
 
 ### Responsabilidades Principales
 El microservicio de Estudiantes gestiona la información de los estudiantes en la plataforma **TeachMe**. Ofrece operaciones CRUD (Crear, Consultar, Actualizar, Eliminar) junto con funcionalidades adicionales como:
