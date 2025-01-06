@@ -176,7 +176,7 @@ En el frontend, la llamada se encuentra implementada en el archivo src/pages/Swa
 
 ### Uso de MongoDB u otra base de datos no SQL.
 
-Comenzamos añadiendo las dependencias necesarias en el archivo pom.xml:
+Añadimos las dependencias necesarias en el archivo pom.xml:
 ```xml
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
