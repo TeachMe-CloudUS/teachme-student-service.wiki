@@ -214,12 +214,69 @@ Comenzamos añadiendo las dependencias necesarias en el archivo pom.xml:
 		</dependency>
 ```
 
-Configuramos la conexión a MongoDB en el archivo application.properties.
+En esta configuración especificamos las credenciales, la URL del servidor y la base de datos students, que será utilizada para almacenar nuestros documentos.
 ```properties
 # MongoDB
 spring.data.mongodb.uri=mongodb://user:pass@localhost:27017
 spring.data.mongodb.database=students
 ```
+Para que los objetos en nuestra aplicación se almacenen correctamente en MongoDB, utilizamos las anotaciones proporcionadas por Spring Data MongoDB.
+Por ejemplo, la clase Student se mapea a la colección Student en MongoDB:
+```java
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+
+@Data
+@Document("Student")
+public class Student {
+
+    @Id
+    private String id;
+
+    @Indexed(unique = true)
+    private String userId;
+
+    private List<String> enrolledCourses = new ArrayList<>();
+    private List<String> completedCourses = new ArrayList<>();
+    private List<String> forumPosts = new ArrayList<>();
+
+    private ContactInformation contactInformation;
+    private ProfileInformation profileInformation;
+
+}
+
+```
+
+Utilizamos el enfoque de Spring Data para crear un repositorio basado en la interfaz MongoRepository. Así interactuamos con MongoDB sin necesidad de escribir queries complejas:
+```java
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+public interface MongoStudentRepository extends MongoRepository<Student, String> {
+
+    Optional<Student> findByUserId(String userId);
+}
+```
+
+Finalmente, integramos el repositorio para realizar operaciones en la base de datos desde los servicios de la aplicación:
+```java
+@Service
+@RequiredArgsConstructor
+public class StudentService {
+
+    private final MongoStudentRepository studentRepository;
+
+    @Cacheable("studentsList")
+    public List<StudentDto> getStudents() {
+        List<Student> students = studentRepository.findAll();
+        return students.stream()
+                .map(StudentDto::new)
+                .collect(Collectors.toList());
+    }
+}
+```
+
 ### Validación de datos antes de almacenarlos en la base de datos (mongoose)
 ### Se debe utilizar gestión del código fuente y mecanismos de integración continua:
 o El código debe estar subido a un repositorio de Github siguiendo Github flow.
@@ -403,7 +460,7 @@ public List<StudentDto> getStudents() {
 
 ### Azure Blob Storage para la integración de imágenes de perfil
 
-Comenzamos agregando las dependencias especificas de Azure Storage en el archivo pom.xml
+Para comenzar integramos Azure Blob Storage añadiendo la dependencia en el archivo pom.xml. Esto permite interactuar con el almacenamiento en Blob de Azure en nuestra aplicación.
 ```xml
 		<dependency>
 			<groupId>com.azure</groupId>
@@ -419,31 +476,34 @@ us.cloud.teachme.azure.blob-storage.container-name=${BLOB_STORAGE_CONTAINER_NAME
 spring.servlet.multipart.max-file-size=5MB
 spring.servlet.multipart.max-request-size=5MB
 ```
-Configuramos el acceso a Azure Storage con el archivo AzureBlobStorageConfig:
+Creamos una configuración específica para establecer el cliente y el contenedor en Azure Blob Storage:
 ```java
+import com.azure.storage.blob.*;
+import com.azure.storage.blob.models.*;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
 public class AzureBlobStorageConfig {
 
     private final AzureConfigurationProperties azureConfigurationProperties;
 
-    @Bean
-    public BlobContainerClient blobContainerClient() {
-        var connectionString = azureConfigurationProperties.getConnectionString();
-        var containerName = azureConfigurationProperties.getContainerName();
-
-        var blobServiceClient = new BlobServiceClientBuilder()
-                .serviceVersion(BlobServiceVersion.V2025_01_05)
-                .connectionString(connectionString).buildClient();
-
-        var blobContainerClient = blobServiceClient.createBlobContainerIfNotExists(containerName);
-        blobContainerClient.setAccessPolicy(PublicAccessType.BLOB, null);
-        return blobContainerClient;
+    public AzureBlobStorageConfig(AzureConfigurationProperties azureConfigurationProperties) {
+        this.azureConfigurationProperties = azureConfigurationProperties;
     }
 
+    @Bean
+    public BlobContainerClient blobContainerClient() {
+        var blobServiceClient = new BlobServiceClientBuilder()
+                .connectionString(azureConfigurationProperties.getConnectionString())
+                .buildClient();
+
+        return blobServiceClient.getBlobContainerClient(azureConfigurationProperties.getContainerName());
+    }
 }
 ```
-Agregamos la configuración en el servicio ProfilePictureService dedicado para manejar la subida de archivos
+Implementamos la lógica en ProfilePictureService para manejar las imágenes de perfil. Este servicio interactúa con Azure Blob Storage mediante un puerto (StoragePort):
 ```Java
-
 @Service
 @RequiredArgsConstructor
 public class ProfilePictureService implements ProfilePictureAdapter {
@@ -456,22 +516,12 @@ public class ProfilePictureService implements ProfilePictureAdapter {
         Student student = studentRepository.findStudentByUserId(command.userId())
                 .orElseThrow(() -> new StudentNotFoundByUserIdException(command.userId()));
 
-        String fileUrl = uploadFile(command);
+        String fileUrl = storagePort.uploadFile(command.userId(), command.image());
 
         student.getProfileInformation().setProfilePicture(fileUrl);
-
         studentRepository.saveStudent(student);
 
         return fileUrl;
-    }
-
-    @CircuitBreaker(name = "student-service", fallbackMethod = "uploadFallback")
-    private String uploadFile(UploadProfilePictureCommand command) {
-        return storagePort.uploadFile(command.userId(), command.image());
-    }
-
-    public String uploadFallback(UploadProfilePictureCommand command, Throwable throwable) {
-        throw new StudentNotFoundByUserIdException(throwable.getMessage());
     }
 
     @Override
@@ -479,20 +529,10 @@ public class ProfilePictureService implements ProfilePictureAdapter {
         Student student = studentRepository.findStudentByUserId(command.userId())
                 .orElseThrow(() -> new StudentNotFoundByUserIdException(command.userId()));
 
-        deleteFile(command);
+        storagePort.deleteFile(command.userId());
 
         student.getProfileInformation().setProfilePicture(null);
-
         studentRepository.saveStudent(student);
-    }
-
-    @CircuitBreaker(name = "student-service", fallbackMethod = "deleteFallback")
-    private void deleteFile(DeleteProfilePictureCommand command) {
-        storagePort.deleteFile(command.userId());
-    }
-
-    public String deleteFallback(DeleteProfilePictureCommand command, Throwable throwable) {
-        throw new StudentNotFoundByUserIdException(throwable.getMessage());
     }
 }
 
