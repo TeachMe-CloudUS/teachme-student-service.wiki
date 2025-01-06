@@ -470,7 +470,7 @@ La autenticación se maneja a través de un token JWT que se pasa en cada solici
 Implementamos caché usando Redis para optimizar el acceso a datos frecuentemente consultados. Configuramos las dependencias y las propiedades necesarias, y habilitamos el manejo de caché en servicios clave mediante las anotaciones @Cacheable y @CacheEvict. Esto nos permitio reducir la carga sobre la base de datos y mejorar el rendimiento general de la aplicación.
 
 
-Comenzamos agregando las dependencias de Spring Data Redis en el archivo pom.xml  para que la aplicación se conecte a Redis y utilice sus funcionalidades
+Agregamos las dependencias de Spring Data Redis en el archivo pom.xml  para que la aplicación se conecte a Redis y utilice sus funcionalidades
 ```xml
                 <dependency>
 			<groupId>org.springframework.data</groupId>
@@ -522,7 +522,7 @@ public List<StudentDto> getStudents() {
 
 ### Azure Blob Storage para la integración de imágenes de perfil
 
-Para comenzar integramos Azure Blob Storage añadiendo la dependencia en el archivo pom.xml. Esto permite interactuar con el almacenamiento en Blob de Azure en nuestra aplicación.
+Integramos Azure Blob Storage añadiendo la dependencia en el archivo pom.xml. Esto permite interactuar con el almacenamiento en Blob de Azure en nuestra aplicación.
 ```xml
 		<dependency>
 			<groupId>com.azure</groupId>
@@ -660,7 +660,7 @@ Para facilitar la comunicación asíncrona en nuestra aplicación, hemos impleme
 
 #### 1. Incorporación de Dependencias de Kafka en el Proyecto
 
-Lo primero que hicimos fue agregar las dependencias necesarias para utilizar Kafka dentro de nuestra aplicación. Esto se hace en el archivo pom.xml de nuestro proyecto.
+Agregamos las dependencias necesarias para utilizar Kafka dentro de nuestra aplicación. Esto se hace en el archivo pom.xml de nuestro proyecto.
 
 ```xml
 		<dependency>
