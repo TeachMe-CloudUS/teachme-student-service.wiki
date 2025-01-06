@@ -135,6 +135,29 @@ public class Student {
 
 ```
 ### Frontend que permite hacer todas las operaciones de la API
+
+En el archivo routes.ts, hemos configurado un conjunto de rutas esenciales para el funcionamiento del frontend de la aplicación, relacionadas con la gestión y visualización del perfil de los usuarios. Utilizando el enumerado AppRoute, en nuestro caso definimos rutas que permiten a los usuarios acceder y gestionar su perfil, completar información adicional, y visualizar sus certificados. Estas rutas facilitan la navegación fluida en el sistema, permitiendo que los usuarios se desplacen entre secciones como su perfil personal, su lista de certificados, o la edición de sus datos.
+
+```properties
+export enum AppRoute {
+  LANDING = "/",
+  HOME = "/home",
+  LOGIN = "/login",
+  SIGNUP = "/signup",
+  PROFILE = "/profile",
+  COMPLETE_PROFILE = "/complete",
+  CERTIFICATES = "/certificates",
+  RATING = "/courses/:id/ratings",
+  SWAGGER = "/docs/:service",
+  COURSESLIST = "/courses",
+  COURSE = "/courses/:id",
+  FORUM = "/forums/:id",
+  NOTIFICATIONS = "/notifications",
+  NOTIFICATION = "/notifications/:id",
+  NOT_FOUND = "*",
+}
+
+```
 ### Despliegue y accesibilidad desde la nube
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
 ### Documentación Swagger detalles
