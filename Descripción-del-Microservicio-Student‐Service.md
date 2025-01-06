@@ -136,7 +136,7 @@ public class Student {
 ```
 ### Frontend que permite hacer todas las operaciones de la API
 
-En el archivo routes.ts, hemos configurado un conjunto de rutas esenciales para el funcionamiento del frontend de la aplicación, relacionadas con la gestión y visualización del perfil de los usuarios. Utilizando el enumerado AppRoute, en nuestro caso definimos rutas que permiten a los usuarios acceder y gestionar su perfil, completar información adicional, y visualizar sus certificados. Estas rutas facilitan la navegación fluida en el sistema, permitiendo que los usuarios se desplacen entre secciones como su perfil personal, su lista de certificados, o la edición de sus datos.
+En el archivo routes.ts hemos configurado las rutas esenciales para el funcionamiento del frontend de nuestra aplicación, en nuestro caso relacionadas con la gestión y visualización del perfil de los usuarios. Utilizando el enumerado AppRoute, definimos rutas que permiten a los usuarios acceder y gestionar su perfil, completar información adicional, y visualizar sus certificados. Estas rutas facilitan la navegación fluida en el sistema, permitiendo que los usuarios se desplacen entre secciones como su perfil personal, su lista de certificados, o la edición de sus datos.
 
 ```properties
 export enum AppRoute {
@@ -156,8 +156,12 @@ export enum AppRoute {
   NOTIFICATION = "/notifications/:id",
   NOT_FOUND = "*",
 }
-
 ```
+En el caso de nuestro microservicio, en la sección de Profile, la vista correspondiente de la interfaz de usuario permite a los usuarios gestionar y visualizar sus datos personales, configurar su perfil y acceder a todos sus detalles de manera intuitiva.
+
+<img width="600" alt="Captura de pantalla 2025-01-06 a las 16 16 14" src="https://github.com/user-attachments/assets/52bca10b-c522-4a3c-bc49-aa89f8f70c37" /><img width="500" alt="Captura de pantalla 2025-01-06 a las 16 16 29" src="https://github.com/user-attachments/assets/101f8941-9093-4fcd-b417-25cf5a24c654" />
+
+
 ### Despliegue y accesibilidad desde la nube
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
 ### Documentación Swagger detalles
