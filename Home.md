@@ -330,12 +330,13 @@ EXPOSE 8080
 
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 ```
-####Construcción y Ejecución de la Imagen Docker
-1.Construir la imagen:
+#### Construcción y Ejecución de la Imagen Docker
+
+1. Construir la imagen:
 ```
 docker build -t student-service .
 ```
-2.Ejecutar el contenedor:
+2. Ejecutar el contenedor:
 ```
 docker run -p 8080:8080 student-service
 ```
