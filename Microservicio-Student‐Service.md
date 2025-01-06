@@ -421,9 +421,43 @@ networks:
     external: true
 ```
 
-### Test
+### Pruebas de componente para el código del backend.
+En nuestro proyecto, implementamos pruebas unitarias utilizando JUnit para garantizar el correcto funcionamiento de la lógica de negocio.
+Ejemplo de implementación en el modelo de Student
 
-Debe haber pruebas de componente implementadas en Javascript para el código del backend utilizando Jest (el usado en los ejercicios) o similar. Como norma general debe haber tests para todas las funciones del API no triviales de la aplicación. Probando tanto escenarios positivos como negativos.
+```java
+@Test
+void shouldAddCourseToEnrolledCourses_whenNotAlreadyEnrolled() {
+    // Act
+    student.enrollInCourse("course101");
+
+    // Assert
+    assertTrue(student.getEnrolledCourses().contains("course101"),
+            "Course should be added to enrolled courses");
+}
+```
+En este test validamos que un estudiante pueda inscribirse correctamente a un curso no previamente inscrito, verificando que el curso se agregue a su lista de cursos inscritos.
+
+Además, incluimos pruebas para escenarios negativos, como el intento de inscribirse a un curso ya registrado:
+
+```java
+@Test
+void shouldThrowException_whenAlreadyEnrolledInCourse() {
+    // Arrange
+    student.enrollInCourse("course101");
+
+    // Act & Assert
+    AlreadyEnrolledInCourseException exception = assertThrows(
+            AlreadyEnrolledInCourseException.class,
+            () -> student.enrollInCourse("course101"),
+            "Should throw exception if already enrolled in course"
+    );
+    assertEquals("Already enrolled in course: course101", exception.getMessage());
+```
+
+En este test verificamos que al intentar inscribirse a un curso ya inscrito, se lance una excepción específica con el mensaje esperado.
+
+Estas pruebas cubren tanto los escenarios exitosos como los fallidos, validando que la lógica de la clase Student cumpla con los requisitos definidos.
 
 ### Pruebas de integración con la base de datos.
 
