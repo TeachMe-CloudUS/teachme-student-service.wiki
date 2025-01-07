@@ -172,11 +172,12 @@ En el caso de nuestro microservicio, en la sección de Profile, la vista corresp
 ### Despliegue y accesibilidad desde la nube
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
 
-La dirección del recurso implementado en la API es /api/v1/students, lo que indica tanto la naturaleza del recurso (students) como el enfoque en mantener la API organizada y escalable mediante versionado. El componente /v1 especifica la primera versión estable de la API.
+La dirección del recurso implementado en la API es `/api/v1/students`, lo que indica tanto la naturaleza del recurso (students) como el enfoque en mantener la API organizada y escalable mediante versionado. El componente /v1 especifica la primera versión estable de la API.
+El estudiante era bien definido desde el principio, así que no necesitamos otra version.
 
 ### Documentación Swagger detalles
 
-Se ha integrado Swagger para cumplir con los requisitos avanzados del proyecto. La interfaz de Swagger puede visualizarse accediendo a la siguiente URL: http://localhost:8888/docs/student-service.
+Se ha integrado Swagger para cumplir con los requisitos avanzados del proyecto. La interfaz de Swagger puede visualizarse accediendo a la siguiente URI: `/docs/student-service`.
 
 En el frontend, la llamada se encuentra implementada en el archivo src/pages/Swagger.tsx, y la funcionalidad también es accesible a través de un botón agregado en la interfaz de usuario, donde los usuarios pueden verla de forma interactiva.
 
@@ -258,7 +259,7 @@ public class StudentService {
 
 ### Validación de datos antes de almacenarlos en la base de datos.
 
-Para asegurar la validez y coherencia de la información recibida, hemos utilizado los paquetes de Jakarta Validation directamente en el DTO (Data Transfer Object) que se usa para actualizar la información de un estudiante. De esta manera, antes de realizar cualquier operación en la base de datos, las solicitudes son validadas para cumplir con los requisitos establecidos en las reglas de negocio.
+Para asegurar la validez y coherencia de la información recibida, hemos utilizado los paquetes de Jakarta Validation directamente en el DTO (Data Transfer Object) que se usa para crear y actualizar la información de un estudiante. De esta manera, antes de realizar cualquier operación en la base de datos, las solicitudes son validadas para cumplir con los requisitos establecidos en las reglas de negocio.
 
 En esta parte del código, cada campo está anotado con restricciones de validación, lo que garantiza que los datos sean correctos antes de ser procesados:
 
@@ -307,11 +308,11 @@ public class UpdateStudentRequestDto {
 }
 ```
 
-Hemos integrado Jakarta Validation para asegurar que los datos recibidos en el cuerpo de una solicitud de actualización de un estudiante sean válidos antes de almacenarlos o procesarlos, con esta configuración si un usuario intenta enviar datos que no cumplen con las reglas (por ejemplo, un número de teléfono incorrecto o un nombre vacío), el sistema rechazará la solicitud antes de que los datos sean procesados o almacenados en la base de datos.
+Hemos integrado Jakarta Validation para asegurar que los datos recibidos en el cuerpo de una solicitud de actualización y creación de un estudiante sean válidos antes de almacenarlos o procesarlos, con esta configuración si un usuario intenta enviar datos que no cumplen con las reglas (por ejemplo, un número de teléfono incorrecto o un nombre vacío), el sistema rechazará la solicitud antes de que los datos sean procesados o almacenados en la base de datos.
 
 ### Se debe utilizar gestión del código fuente y mecanismos de integración continua:
 
-Para la gestión del código, hemos utilizado un repositorio de GitHub disponible en: https://github.com/TeachMe-CloudUS/teachme-student-service.git. Durante el desarrollo del proyecto, seguimos una estructura de ramas basada en la metodología GitFlow.
+Para la gestión del código, hemos utilizado repositorios de GitHub disponible [aquí](https://github.com/TeachMe-CloudUS). Durante el desarrollo del proyecto, seguimos una estructura de ramas basada en la metodología GitFlow.
 
 Además, implementamos GitHub Actions para la integración continua. Esta configuración se encuentra en la carpeta .github/workflows, donde se dispone del archivo ci.yml para orquestar el flujo de integración.
 
@@ -368,67 +369,6 @@ docker run -p 8080:8080 student-service
 #### Simplificación del Despliegue con Docker Compose
 
 Usamos Docker Compose para gestionar los servicios asociados (como la base de datos y el caché) y simplificar el despliegue.
-```yml
-services:
-  student-service:
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
-      secrets:
-        - source: maven_settings
-    container_name: student-service
-    volumes:
-      - .:/app
-      - ./target:/app/target
-    environment:
-      - SPRING_PROFILES_ACTIVE=dev
-      - SPRING_DEVTOOLS_RESTART_ENABLED=true
-    ports:
-      - "8080"
-      - "35729"
-    depends_on:
-      - mongo-db
-      - redis-cache
-    networks:
-      - teachme-network
-      - proxy-network
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.teachme-student-service.rule=Host(`teachme-student-service.localhost`)"
-      - "traefik.http.services.teachme-student-service.loadbalancer.server.port=8080"
-
-  mongo-db:
-    image: mongodb/mongodb-community-server:6.0.12-ubi8
-    environment:
-      - MONGO_INITDB_ROOT_USERNAME=user
-      - MONGO_INITDB_ROOT_PASSWORD=pass
-    ports:
-      - "27017"
-    networks:
-      - teachme-network
-      - proxy-network
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.teachme-student-service-db.rule=Host(`teachme-student-service.db.localhost`)"
-      - "traefik.http.services.teachme-student-service-db.loadbalancer.server.port=8080"
-
-  redis-cache:
-    image: redis/redis-stack-server:latest
-    ports:
-      - "6379"
-    networks:
-      - teachme-network
-
-secrets:
-  maven_settings:
-    file: ~/.m2/settings.xml
-
-networks:
-  teachme-network:
-    external: true
-  proxy-network:
-    external: true
-```
 
 ### Pruebas de componente para el código del backend.
 En nuestro proyecto, implementamos pruebas unitarias utilizando JUnit para garantizar el correcto funcionamiento de la lógica de negocio.
@@ -468,8 +408,12 @@ En este test verificamos que al intentar inscribirse a un curso ya inscrito, se 
 
 Estas pruebas cubren tanto los escenarios exitosos como los fallidos, validando que la lógica de la clase Student cumpla con los requisitos definidos.
 
-### Pruebas de integración con la base de datos.
+Se encuentra todas las pruebas unitarias en la carpeta de `test/us/cloud/teachme/studentservice`.
 
+### Pruebas de integración con la base de datos
+
+Hemos escrito una prueba de integración qué se encuentra en ese archive `test/us/cloud/teachme/studentservice/web/controller/StudentControllerIntegrationTest`.
+En esa prueba validamos la funcionalidad de la applicacion usando una base de datos Mongo embedded (Flapdoodle).
 
 ### Cachés para optimizar el acceso a datos usando Redis
 
@@ -478,19 +422,14 @@ Implementamos caché usando Redis para optimizar el acceso a datos frecuentement
 
 Agregamos las dependencias de Spring Data Redis en el archivo pom.xml  para que la aplicación se conecte a Redis y utilice sus funcionalidades
 ```xml
-                <dependency>
-			<groupId>org.springframework.data</groupId>
-			<artifactId>spring-data-redis</artifactId>
-		</dependency>
+<dependency>
+	<groupId>org.springframework.data</groupId>
+	<artifactId>spring-data-redis</artifactId>
+</dependency>
 ```
 
-Luego agregamos la configuración en el archivo application.properties
+Luego agregamos la configuración en el archivo application.properties.
 
-```properties
-spring.data.redis.host=localhost
-teachme.cache.enabled=true
-
-```
 Creamos el archivo de configuración RedisCacheConfig como gestor de caché basado en Redis para la aplicación.
 ```java
 @Configuration
@@ -530,11 +469,11 @@ public List<StudentDto> getStudents() {
 
 Integramos Azure Blob Storage añadiendo la dependencia en el archivo pom.xml. Esto permite interactuar con el almacenamiento en Blob de Azure en nuestra aplicación.
 ```xml
-		<dependency>
-			<groupId>com.azure</groupId>
-			<artifactId>azure-storage-blob</artifactId>
-			<version>${azure.blobstore.version}</version>
-		</dependency>
+<dependency>
+	<groupId>com.azure</groupId>
+	<artifactId>azure-storage-blob</artifactId>
+	<version>${azure.blobstore.version}</version>
+</dependency>
 ```
 Luego definimos las propiedades necesarias en el archivo de configuración para conectar la aplicación con el Azure Blob Storage
 ```properties
@@ -613,11 +552,11 @@ Para integrar Resilience4j con Spring Boot, primero añadimos las dependencias n
 
 
 ```xml
-                 <dependency>
-			<groupId>io.github.resilience4j</groupId>
-			<artifactId>resilience4j-spring-boot3</artifactId>
-			<version>2.0.2</version>
-		</dependency>
+<dependency>
+	<groupId>io.github.resilience4j</groupId>
+	<artifactId>resilience4j-spring-boot3</artifactId>
+	<version>2.0.2</version>
+</dependency>
 ```
 
 
@@ -660,27 +599,30 @@ Una vez configurado en el **profilePictureService**, implementamos el mismo patr
 
 ### Añadimos otro Microservicio utilizando Azure Function para envío de correos
 
+Hemos creado el microsericio de notificationes para consumir eventos del sistema y mandar notificaciones al cliente usando canales diferentes.
+El microservicio usa Kafka para consumir eventos del sistema. Para mandar notificaciones al cliente ese microservicio usa Websockets para enviar notificaiones en tiempo real al cliente y hemos implementado una función Azure que es activada por nuestro microservicio. Esta función Azure se activa mediante una llamada HTTP POST y es responsable de enviar correos electrónicos al usuario. Esta Azure Function se puede encontrar (aquí)[https://github.com/TeachMe-CloudUS/teachme-mail-azure-function].
+
 ### Kafka para comunicación asíncrona
 
 Para facilitar la comunicación asíncrona en nuestra aplicación, hemos implementado Apache Kafka como sistema de mensajería. Esto permite que los diferentes microservicios puedan intercambiar eventos de forma independiente sin tener que esperar respuestas inmediatas. La implementación se realiza en varias fases, y a continuación describimos como lo hemos hecho.
 
 #### 1. Incorporación de Dependencias de Kafka en el Proyecto
 
-Agregamos las dependencias necesarias para utilizar Kafka dentro de nuestra aplicación. Esto se hace en el archivo pom.xml de nuestro proyecto.
+Hemos creado un repositorio como Maven Package con la configuración de Kafka y todas las dependencias necesarias para utilizar Kafka dentro de nuestra aplicación. Añadimos la dependencia al archivo pom.xml de nuestro proyecto.
 
 ```xml
-		<dependency>
-			<groupId>us.cloud.teachme</groupId>
-			<artifactId>kafka-config</artifactId>
-			<version>0.0.2-SNAPSHOT</version>
-		</dependency>
+<dependency>
+	<groupId>us.cloud.teachme</groupId>
+	<artifactId>kafka-config</artifactId>
+	<version>0.0.2-SNAPSHOT</version>
+</dependency>
 ```
 
 Esta dependencia incluye la configuración básica de Kafka, asegurando que la comunicación asíncrona pueda configurarse de forma sencilla.
 
 #### 2. Configuración de Kafka en application.properties
 
-A continuación, realicamos la configuración básica de Kafka en el archivo application.properties para conectar nuestro servicio con el broker de Kafka:
+A continuación, realizamos la configuración básica de Kafka en el archivo application.properties para conectar nuestro servicio con el broker de Kafka:
 
 ```properties
 # Kafka
