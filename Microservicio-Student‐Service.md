@@ -165,7 +165,8 @@ export enum AppRoute {
 ```
 En el caso de nuestro microservicio, en la sección de Profile, la vista correspondiente de la interfaz de usuario permite a los usuarios gestionar y visualizar sus datos personales, configurar su perfil y acceder a todos sus detalles de manera intuitiva.
 
-<img width="400" alt="Captura de pantalla 2025-01-06 a las 16 16 14" src="https://github.com/user-attachments/assets/52bca10b-c522-4a3c-bc49-aa89f8f70c37" /><img width="400" alt="Captura de pantalla 2025-01-06 a las 16 16 29" src="https://github.com/user-attachments/assets/101f8941-9093-4fcd-b417-25cf5a24c654" />
+<img width="400" alt="Captura de pantalla 2025-01-06 a las 16 16 14" src="https://github.com/user-attachments/assets/52bca10b-c522-4a3c-bc49-aa89f8f70c37" /><img width="400" alt="Captura de pantalla 2025-01-06 a las 16 16 29" src="https://github.com/user-attachments/assets/101f8941-9093-4fcd-b417-25cf5a24c654" /><img width="400" alt="Captura de pantalla 2025-01-07 a las 15 30 28" src="https://github.com/user-attachments/assets/88b8bc46-edff-4936-9c70-7b9d4683b056" />
+
 
 
 ### Despliegue y accesibilidad desde la nube
