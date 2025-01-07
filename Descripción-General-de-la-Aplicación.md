@@ -18,10 +18,12 @@ Nuestra aplicación incluye tanto características básicas como avanzadas en la
   - Pruebas unitarias e integración.
 - **Características Avanzadas:** 
   - Frontend dinámico desarrollado con React, utilizando Redux para el manejo del estado global y Chakra-UI para un diseño de interfaz consistente.
+  - Pruebas de componentes de interfaz de usuario y pruebas de End-to-End en el frontend.
+  - Pruebas unitarias y pruebas de integración del microservicio.
   - Caché implementado con Redis para optimizar el acceso a datos.
   - Integración con Azure Blob Storage para la carga y descarga de imágenes de perfil de los usuarios.
   - Uso de Resilience4j para aplicar el patrón de Circuit Breaker en llamadas a APIs externas.
-  - Creación de un microservicio basado en Azure Function para envío de correos electrónicos.
+  - Creación de un microservicio usando Azure Function para envío de correos electrónicos y Websockets para comunicación en tiempo real.
   - Configuración de un API Gateway con autenticación y limitación de solicitudes (throttling).
   - Comunicación asíncrona entre microservicios utilizando Kafka.
 
