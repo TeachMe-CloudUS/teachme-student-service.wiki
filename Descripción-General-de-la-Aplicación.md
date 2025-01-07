@@ -26,6 +26,7 @@ Nuestra aplicación incluye tanto características básicas como avanzadas en la
   - Creación de un microservicio usando Azure Function para envío de correos electrónicos y Websockets para comunicación en tiempo real.
   - Configuración de un API Gateway con autenticación y limitación de solicitudes (throttling).
   - Comunicación asíncrona entre microservicios utilizando Kafka.
+  - Contamos con una documentación detallada de todas las operaciones de la API mediante Swagger (OpenAPI).
 
 ### Descripción de la Aplicación
 **TeachMe** es una aplicación basada en microservicios diseñada para gestionar cursos y estudiantes. Sus principales funcionalidades incluyen:
