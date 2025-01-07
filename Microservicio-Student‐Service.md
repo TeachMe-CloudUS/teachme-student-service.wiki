@@ -186,10 +186,10 @@ En el frontend, la llamada se encuentra implementada en el archivo src/pages/Swa
 
 Añadimos las dependencias necesarias en el archivo pom.xml:
 ```xml
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-mongodb</artifactId>
-		</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-mongodb</artifactId>
+</dependency>
 ```
 
 En esta configuración especificamos las credenciales, la URL del servidor y la base de datos students, que será utilizada para almacenar nuestros documentos.
