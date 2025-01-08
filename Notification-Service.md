@@ -4,20 +4,23 @@ El microservicio de notificaciones esta diseñado para gestionar la comunicació
 
 #### Funciones Principales:
 1. Envío de Notificaciones:
-• Al registrarse: El sistema envía una notificación para dar la bienvenida al usuario y confirmar el registro exitoso.
-• Al completar un curso: Se notifica al usuario sobre la finalización, acompañada de mensajes de motivación o certificados digitales, si corresponde.
+* Al registrarse: El sistema envía una notificación para dar la bienvenida al usuario y confirmar el registro exitoso.
+* Al completar un curso: Se notifica al usuario sobre la finalización, acompañada de mensajes de motivación o certificados digitales, si corresponde.
 2. Envío de Correos Electrónicos:
-• Registro: Al completar el proceso de registro, el microservicio genera y envía un correo con información de bienvenida, activación de cuenta o detalles importantes.
-• Finalización de Curso: Se envía un correo de confirmación felicitando al usuario por el logro alcanzado, incluyendo información adicional sobre los siguientes pasos o recursos recomendados.
+* Registro: Al completar el proceso de registro, el microservicio genera y envía un correo con información de bienvenida, activación de cuenta o detalles importantes.
+* Finalización de Curso: Se envía un correo de confirmación felicitando al usuario por el logro alcanzado, incluyendo información adicional sobre los siguientes pasos o recursos recomendados.
 
 #### Tecnología Utilizada:
 Azure Functions: Maneja el envío de correos electrónicos de manera eficiente y escalable.
 Websockets: Permite emitir notificaciones en tiempo real a los usuarios conectados.
+
 Apache Kafka: Utilizado para la comunicación asíncrona entre servicios, asegurando la entrega confiable de eventos y mensajes.
 
 #### Beneficios:
 Automatización Total: Procesos como registro y finalización de cursos son completamente automatizados.
+
 Eficiencia y Escalabilidad: Al usar Azure Function y Kafka, se asegura un desempeño óptimo y respuesta en tiempo real.
+
 Interacción Personalizada: Mensajes diseñados para mejorar la experiencia y el compromiso del usuario.
 
 Nuestro microservicio de notificaciones mejora la experiencia del usuario, fortaleciendo la comunicación y la interacción con la plataforma de manera fluida y eficiente.
