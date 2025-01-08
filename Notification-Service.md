@@ -29,4 +29,10 @@ Interacción Personalizada: Mensajes diseñados para mejorar la experiencia y el
 Nuestro microservicio de notificaciones mejora la experiencia del usuario, fortaleciendo la comunicación y la interacción con la plataforma de manera fluida y eficiente.
 
 
+
+<img width="722" alt="Captura de pantalla 2025-01-08 a las 15 28 04" src="https://github.com/user-attachments/assets/404b3734-7353-48e8-9421-380501ef1885" />
+
+<img width="856" alt="Captura de pantalla 2025-01-08 a las 15 31 35" src="https://github.com/user-attachments/assets/1fde7cf8-f3e0-4a55-a13d-3587447674b0" />
+
+
 <img width="962" alt="image" src="https://github.com/user-attachments/assets/2e07080d-d7c0-44b2-9162-001367c2341f" />
