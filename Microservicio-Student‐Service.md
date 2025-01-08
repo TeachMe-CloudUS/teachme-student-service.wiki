@@ -168,8 +168,39 @@ En el caso de nuestro microservicio, en la sección de Profile, la vista corresp
 <img width="400" alt="Captura de pantalla 2025-01-06 a las 16 16 14" src="https://github.com/user-attachments/assets/52bca10b-c522-4a3c-bc49-aa89f8f70c37" /><img width="400" alt="Captura de pantalla 2025-01-06 a las 16 16 29" src="https://github.com/user-attachments/assets/101f8941-9093-4fcd-b417-25cf5a24c654" /><img width="400" alt="Captura de pantalla 2025-01-07 a las 15 30 28" src="https://github.com/user-attachments/assets/88b8bc46-edff-4936-9c70-7b9d4683b056" />
 
 
+### Pruebas de interfaz de usuario
+
+#### e2e test frontend 
+
+En estas pruebas verificamos el funcionamiento completo de la aplicación desde el punto de vista del usuario. Simulamos el flujo completo de interacción desde el frontend hasta el backend para garantizar que todas las partes del sistema trabajen juntas de manera correcta. Utilizamos herramientas como Cypress o Selenium para automatizar y ejecutar escenarios que replican el comportamiento real del usuario, como registrar un usuario o completar un curso.
+
+![image](https://github.com/user-attachments/assets/8a8e75c0-490d-4bb0-8d4c-185e5e449bd5)
+
+#### Component test frontend
+
+También realizamos pruebas unitarias para validar el comportamiento individual de los componentes de la interfaz. Con esto nos aseguramos que cada componente funcione de manera correcta y se renderice según lo esperado con diferentes estados y entradas. Estas pruebas las desarrollamos con frameworks como Jest y React Testing Library para garantizar que los botones, formularios y componentes visuales respondan de manera adecuada.
+
+![image](https://github.com/user-attachments/assets/cfb4c23d-2a1d-4c88-9bf9-a9b498f02451)
+
+
 
 ### Despliegue y accesibilidad desde la nube
+
+El despliegue de nuestra aplicación lo realizamos utilizando servicios en la nube proporcionados por Microsoft Azure. Los principales componentes que utilizamos:
+* (Azure Functions): Implementamos funciones serverless para la gestión de tareas específicas como el envío de correos electrónicos, bajo el nombre teachme-az-mail-function. Esto nos permitió escalar y procesar eventos de forma eficiente y asíncrona.
+* Application Insights: Integramos herramientas de monitoreo, como teachme-az-mail-function Application Insights, para rastrear telemetría y diagnosticar posibles problemas en las aplicaciones desplegadas.
+* Kubernetes (AKS): Despliegue del servicio de Kubernetes teachme-k8s-cluster en West US para orquestar y manejar microservicios de la aplicación.
+* Identidad Administrada (Managed Identity): Configuración de seguridad a través de teachme-mail-az-id, la identidad administrada que permite acceso seguro a otros servicios de Azure.
+* Plan de App Service: Uso del servicio ASP-rgfis25-afb0 que proporcionó el entorno necesario para alojar las aplicaciones y funciones desarrolladas.
+* Detección Inteligente de Application Insights: Habilitada para garantizar la observación proactiva de métricas importantes y resolver problemas en tiempo real.
+
+<img width="1413" alt="image" src="https://github.com/user-attachments/assets/f5d732a4-2003-4bee-ba50-9ac08467c86d" />
+
+<img width="581" alt="image" src="https://github.com/user-attachments/assets/534dce49-7bf8-4f53-9af0-b8caccbf3ca4" />
+
+<img width="1415" alt="image" src="https://github.com/user-attachments/assets/52c5c3cc-27ce-41b3-8cd2-739b6a732898" />
+
+
 ### La API que gestione el recurso también debe ser accesible en una dirección bien versionada.
 
 La dirección del recurso implementado en la API es `/api/v1/students`, lo que indica tanto la naturaleza del recurso (students) como el enfoque en mantener la API organizada y escalable mediante versionado. El componente /v1 especifica la primera versión estable de la API.
