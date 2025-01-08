@@ -36,5 +36,6 @@ En este diagrama demostramos cómo los microservicios pueden comunicarse de mane
 
 <img width="856" alt="Captura de pantalla 2025-01-08 a las 15 31 35" src="https://github.com/user-attachments/assets/1fde7cf8-f3e0-4a55-a13d-3587447674b0" />
 
+En el siguiente correo vemos una demostración del mensaje automatizado que recibe el usuario a la hora de completar un curso: 
 
 <img width="962" alt="image" src="https://github.com/user-attachments/assets/2e07080d-d7c0-44b2-9162-001367c2341f" />
