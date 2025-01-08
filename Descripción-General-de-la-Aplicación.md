@@ -4,7 +4,11 @@ TeachMe es una plataforma online que busca facilitar el acceso a la educación d
 
 La app está construida con una arquitectura de microservicios. Este es un estilo de diseño de software que estructura una aplicación como un conjunto de servicios pequeños, autónomos e independientes, que se comunican entre sí a través de APIs. Cada microservicio está enfocado en una función específica y puede ser desarrollado, desplegado y escalado de manera independiente.
 
-
+---
+| Autores por orden alfabético  | Correo  |
+| :---- | :---- |
+| Nakkar, Rami | rami.nakkar@alum.us.es |
+| Rebolledo Villalobos, Esdrick   |  esdrebvil@alum.us.es |
 ---
 
 ## Descripción General de la Aplicación
