@@ -3,6 +3,8 @@
 El microservicio de notificaciones esta diseñado para gestionar la comunicación hacia los usuarios mediante notificaciones en tiempo real y correos electrónicos automatizados.
 
 #### Funciones Principales:
+Se encarga de consumir eventos clave generados por otros componentes del sistema, como el registro de nuevos usuarios o la finalización de un curso. A partir de estos eventos, procesa la información relevante y genera notificaciones automatizadas que se envían a los usuarios. Además, incluye el envío de correos electrónicos personalizados con resultados asociados a estos eventos, asegurando una comunicación eficiente y en tiempo real.
+
 1. Envío de Notificaciones:
 * Al registrarse: El sistema envía una notificación para dar la bienvenida al usuario y confirmar el registro exitoso.
 * Al completar un curso: Se notifica al usuario sobre la finalización, acompañada de mensajes de motivación o certificados digitales, si corresponde.
