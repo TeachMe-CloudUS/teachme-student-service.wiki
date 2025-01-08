@@ -12,6 +12,7 @@ El microservicio de notificaciones esta diseñado para gestionar la comunicació
 
 #### Tecnología Utilizada:
 Azure Functions: Maneja el envío de correos electrónicos de manera eficiente y escalable.
+
 Websockets: Permite emitir notificaciones en tiempo real a los usuarios conectados.
 
 Apache Kafka: Utilizado para la comunicación asíncrona entre servicios, asegurando la entrega confiable de eventos y mensajes.
