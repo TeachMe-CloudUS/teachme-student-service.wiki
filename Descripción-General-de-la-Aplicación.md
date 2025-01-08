@@ -9,7 +9,7 @@ La app está construida con una arquitectura de microservicios. Este es un estil
 
 ## Descripción General de la Aplicación
 
-### Nivel de Acabado
+### Nivel de Acabado hasta 9 puntos.
 Nuestra aplicación incluye tanto características básicas como avanzadas en la implementación de microservicios:
 
 - **Características Básicas:** 
