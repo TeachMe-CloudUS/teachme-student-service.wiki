@@ -1,3 +1,7 @@
+## Microservicio de Student-Service
+
+El microservicio de Student se encarga de gestionar la información de los estudiantes dentro de la plataforma TeachMe. Su principal función es permitir la administración de datos personales, preferencias de perfil, inscripción en cursos, entre otros. Este servicio proporciona operaciones como la creación de nuevos estudiantes, actualización de información, consulta y eliminación de registros. Además, integra funcionalidades adicionales como caché para optimizar la recuperación de datos y la publicación de eventos para reflejar cambios relevantes en toda la aplicación. Su diseño asegura una experiencia eficiente y personalizada para cada usuario, alineándose con los objetivos generales de la plataforma.
+
 ## API REST del Servicio de Estudiantes
 
 ### Responsabilidades Principales
