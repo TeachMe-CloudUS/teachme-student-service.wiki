@@ -49,6 +49,6 @@ Nuestra aplicación incluye tanto características básicas como avanzadas en la
 3. **Microservicio de Certificación:** Certificación de finalización de cursos.
 4. **Microservicio de Foro:** Espacio donde los estudiantes pueden interactuar y compartir ideas.
 5. **Microservicio de Valoración:** Permite a los estudiantes valorar los cursos realizados.
-6. **Microservicio de Notificaciones** Permite al usuario recibir y gestionar notificaciones.
+6. **Microservicio de Notificaciones** Permite al usuario recibir y gestionar notificaciones. *(Implementado por nuestro equipo).*
 
 ---
