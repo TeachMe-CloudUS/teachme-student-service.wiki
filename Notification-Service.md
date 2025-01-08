@@ -32,7 +32,7 @@ En el siguiente diagrama mostramos la arquitectura del sistema que diseñamos pa
 
 <img width="722" alt="Captura de pantalla 2025-01-08 a las 15 28 04" src="https://github.com/user-attachments/assets/404b3734-7353-48e8-9421-380501ef1885" />
 
-En el siguiente diagrama demostramos cómo los microservicios pueden comunicarse de manera eficiente utilizando eventos y sistemas de mensajería como Kafka. Cada servicio se mantiene desacoplado, permitiendo una escalabilidad y mantenimiento independientes, mientras que los usuarios reciben notificaciones en tiempo real gracias a la integración de Websockets.
+En este diagrama demostramos cómo los microservicios pueden comunicarse de manera eficiente utilizando eventos y sistemas de mensajería como Kafka. Cada servicio se mantiene desacoplado, permitiendo una escalabilidad y mantenimiento independientes, mientras que los usuarios reciben notificaciones en tiempo real gracias a la integración de Websockets.
 
 <img width="856" alt="Captura de pantalla 2025-01-08 a las 15 31 35" src="https://github.com/user-attachments/assets/1fde7cf8-f3e0-4a55-a13d-3587447674b0" />
 
