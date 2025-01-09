@@ -1,6 +1,6 @@
 ### Microservicio de Notificaciones
 
-El microservicio de notificaciones esta diseñado para gestionar la comunicación hacia los usuarios mediante notificaciones en tiempo real y correos electrónicos automatizados.
+El microservicio de notificaciones esta diseñado para gestionar la comunicación hacia los usuarios mediante notificaciones en tiempo real y correos electrónicos automatizados. El repositorio del notification-service se encuentra [aquí](https://github.com/TeachMe-CloudUS/teachme-notification-service).
 
 #### Funciones Principales:
 Se encarga de consumir eventos clave generados por otros componentes del sistema, como el registro de nuevos usuarios o la finalización de un curso. A partir de estos eventos, procesa la información relevante y genera notificaciones automatizadas que se envían a los usuarios. Además, incluye el envío de correos electrónicos personalizados con resultados asociados a estos eventos, asegurando una comunicación eficiente y en tiempo real.
