@@ -728,3 +728,9 @@ public class KafkaEventPublisher implements EventPublisher {
     }
 }
 ```
+
+### Demo
+
+https://github.com/user-attachments/assets/1824c1da-4601-4e59-97c0-6162cdaa1913
+
+
